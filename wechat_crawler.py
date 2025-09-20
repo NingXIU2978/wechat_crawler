@@ -84,10 +84,9 @@ def fetch_wechat_article_with_images(url):
         
         # 创建安全文件名
         clean_title = re.sub(r'[\\/*?:"<>|]', "", title)[:50]
-        base_dir = f"{clean_title}_{datetime.now().strftime('%Y%m%d')}"
-        os.makedirs(base_dir, exist_ok=True)
+        base_dir = "."
         
-        # 创建图片目录
+        # 创建图片目录（在当前目录下）
         images_dir = os.path.join(base_dir, "images")
         
         # 处理文章中的图片
@@ -99,7 +98,7 @@ def fetch_wechat_article_with_images(url):
         h.ignore_links = False
         markdown_content = h.handle(processed_html)
         
-        # 生成Markdown文件名
+        # 生成Markdown文件名（保存在当前目录）
         md_filename = os.path.join(base_dir, f"{clean_title}.md")
         
         # 保存Markdown文件
