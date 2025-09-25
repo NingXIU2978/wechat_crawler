@@ -124,7 +124,7 @@ def fetch_wechat_article_with_images(url):
 if __name__ == "__main__":
 
     # 公众号文章链接
-    WECHAT_URL = "https://mp.weixin.qq.com/s/KjFzuyjdvekNQOkQnTFz-A"
+    WECHAT_URL = "换成文章链接"
     
     print("="*50)
     print("微信公众号文章抓取工具 (本地图片版)")

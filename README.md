@@ -1,62 +1,30 @@
-# wechat_crawler
+# 爬虫工具集
 
-微信公众号文章爬虫工具，可将微信公众号文章转换为 Markdown 格式并保存到本地，同时下载文章中的图片。
+这是一套用于从不同平台抓取文章内容并转换为 Markdown 格式的 Python 爬虫工具集合。旨在帮助内容运营者和技术人员自动化获取网络公开内容并保存为本地文档。
 
 ## 功能特点
 
-- 抓取微信公众号文章内容
-- 将文章转换为 Markdown 格式
-- 自动下载文章中的图片并保存到本地
-- 保留文章的原始格式和图片引用
-- 自动生成包含文章标题和原始链接的 Markdown 文件
+- 自动抓取网页内容
+- 将 HTML 内容转换为 Markdown 格式
+- 下载并保存文章中的图片
+- 保留原文链接信息
+- 支持多种平台（微信公众号、CSDN、通用博客等）
 
-## 环境要求
+## 依赖库
 
-- Python 3.6+
 - requests
 - beautifulsoup4
 - html2text
 
-## 安装依赖
-
+安装依赖：
 ```bash
 pip install requests beautifulsoup4 html2text
 ```
 
-## 使用方法
+## 爬虫工具列表
 
-1. 修改 `wechat_crawler.py` 文件中的 `WECHAT_URL` 变量为你要抓取的微信公众号文章链接：
+1. [微信公众号文章爬虫 (wechat_crawler.py)](./wechat_crawler_README.md)
+2. [CSDN博客文章爬虫 (csdn_crawler.py)](./csdn_crawler_README.md)
+3. [通用文章爬虫 (article_crawler.py)](./article_crawler_README.md)
 
-```python
-# 公众号文章链接
-WECHAT_URL = "你的文章链接"
-```
-
-2. 运行脚本：
-
-```bash
-python wechat_crawler.py
-```
-
-
-3. 脚本会在当前目录下生成：
-   - Markdown 格式的文章文件（以文章标题命名）
-   - images 文件夹，包含文章中所有下载的图片
-
-## 输出结构
-
-```
-当前目录/
-├── 文章标题.md              # 转换后的Markdown文件
-├── images/                  # 图片文件夹
-│   ├── 图片1.jpg
-│   ├── 图片2.png
-│   └── ...
-└── wechat_crawler.py        # 爬虫脚本
-```
-
-## 注意事项
-
-- 请遵守相关法律法规，仅用于学习和研究目的
-- 请尊重原创内容，合理使用抓取的文章
-- 过度频繁的请求可能导致 IP 被封禁，请适当控制请求频率
+每个工具都可以独立运行，具体使用方法请参考对应的详细说明文档。
